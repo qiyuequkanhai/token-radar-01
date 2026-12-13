@@ -3,13 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Launch Radar — pre-token protocols ranked by implied value</title>
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<main id="app" aria-busy="true">
-  <p class="loading">Sweeping the snapshot…</p>
+<header class="topbar">
+  <div class="brand">
+    <div class="radar-mark" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tagline">Which pre-token protocol is worth farming next — and exactly what to do about it.</p>
+    </div>
+  </div>
+  <div class="asof" id="asof"></div>
+</header>
+
+<section class="stats" id="stats" aria-label="Universe summary"></section>
+
+<section class="spotlight" aria-label="Early signals">
+  <div class="spot-head">
+    <h2>Early signals</h2>
+    <p>Small, fast, still cheap to be first — ranked by early score, not size.</p>
+  </div>
+  <div class="spot-grid" id="spotlight"></div>
+</section>
+
+<main class="layout">
+  <section class="board-panel" aria-label="Ranked board">
+    <div class="controls">
+      <label class="search">
+        <span>Search</span>
+        <input id="q" type="search" placeholder="Protocol, category, chain…" autocomplete="off">
+      </label>
+      <label>
+        <span>Category</span>
+        <select id="cat"></select>
+      </label>
+      <label>
+        <span>Chain</span>
+        <select id="chain"></select>
+      </label>
+      <label>
+        <span>Sort</span>
+        <select id="sort">
+          <option value="rank">Implied value</option>
+          <option value="early">Early score</option>
+          <option value="growth">7d momentum</option>
+          <option value="tvl">TVL</option>
+          <option value="age">Longest tokenless</option>
+        </select>
+      </label>
+      <div class="toggles" role="group" aria-label="Quick filters">
+        <button id="f-watch" class="chip" aria-pressed="false">Watchlist only</button>
+        <button id="f-early" class="chip" aria-pressed="false">Early gems</button>
+        <button id="f-core" class="chip" aria-pressed="false">Core lane</button>
+      </div>
+    </div>
+    <div class="tiers" id="tiers" role="group" aria-label="Value tier"></div>
+    <div class="board-head" aria-hidden="true">
+      <span>#</span><span>Protocol</span><span class="num">Implied value</span>
+      <span class="num">TVL</span><span class="num">7d</span><span class="num">Early</span>
+    </div>
+    <div class="rows" id="rows"></div>
+    <p class="board-foot" id="board-foot"></p>
+  </section>
+
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
 </main>
+
+<section class="method" aria-label="How the ranking works">
+  <h2>How the ranking works</h2>
+  <p class="formula" id="formula"></p>
+  <div class="method-grid">
+    <article>
+      <h3>Who gets on the board</h3>
+      <p>Every protocol in the snapshot that <strong>records no token</strong> is a candidate — the
+      40-protocol watchlist is the floor, not the ceiling, so early protocols below the $50M line are
+      ranked too. Wrapped and bridged products, canonical bridges, exchange reserve wallets and
+      versioned redeployments are excluded: the asset behind them already trades. Liquid staking and
+      restaking wrappers sit in a labelled <em>adjacent</em> lane at a discount. Protocols whose token
+      already trades are set aside and counted, never ranked.</p>
+    </article>
+    <article>
+      <h3>Where the numbers come from</h3>
+      <p>The peer multiple is measured from this snapshot itself: the median market-cap-to-TVL ratio of
+      token-live protocols in the same category, shrunk toward the global median when a category has
+      few peers. Momentum is 7-day TVL change <em>relative to the candidate median</em>, winsorised so
+      one freak print cannot buy the board. Maturity is a hump over time tracked with no token: under
+      six months is unproven, one to three years is the classic pre-launch window, past four years a
+      launch gets less likely, not more.</p>
+    </article>
+    <article>
+      <h3>What implied value is — and is not</h3>
+      <p>It is a probability-weighted, fully-diluted estimate of what a launch could be worth if the
+      record stayed as it is, with launch propensity by category printed in the open (perps, DEX and
+      prediction markets capture token value readily; risk curators manage other people's TVL, so
+      theirs is modelled small). It is not a prediction that a token will exist. The separate
+      <strong>early score</strong> (momentum, youth, TVL headroom, category heat, chain reach) exists
+      so small fast growers are visible before size buries them.</p>
+    </article>
+  </div>
+  <div class="multiples" id="multiples"></div>
+  <p class="fineprint" id="fineprint"></p>
+</section>
+
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
